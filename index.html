@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GameNews — портал игровых новостей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎮</span>
+                    <span class="logo-text">Game<span>News</span></span>
+                </div>
+                <button id="openModalBtn" class="btn-new">➕ Добавить новость</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="news-grid" id="newsGrid">
+            <!-- Здесь будут появляться новости -->
+            <div class="loading">Загрузка новостей...</div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для добавления новости -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 Публикация новости</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="newsForm">
+                <div class="form-group">
+                    <label>Заголовок новости</label>
+                    <input type="text" id="newsTitle" placeholder="Пример: Выход долгожданного Cyberpunk 2077: Phantom Liberty" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата события</label>
+                    <input type="date" id="newsDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ссылка на изображение (URL)</label>
+                    <input type="url" id="newsImage" placeholder="https://example.com/image.jpg">
+                    <small>Оставьте пустым, будет установлена заглушка</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Текст новости</label>
+                    <textarea id="newsText" rows="5" placeholder="Опишите событие, выход игры, обновление или слух..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="newsCategory">
+                        <option value="Новости">🔥 Новости</option>
+                        <option value="Обновления">🛠️ Обновления</option>
+                        <option value="Слухи">👻 Слухи</option>
+                        <option value="Релизы">📅 Релизы</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">✅ Опубликовать новость</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
